@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0"
+      style="-fx-background-color: #F0EFFF;"
+      xmlns="http://javafx.com/javafx/13"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.incomeandexpense.javafxincom_expense_finaloop.StatisticsController">
+   <children>
+
+      <VBox spacing="4.0">
+         <children>
+            <Label text="Statistics" textFill="#1A102F">
+               <font><Font name="System Bold" size="26.0" /></font>
+            </Label>
+            <Label text="Visual breakdown of your finances" textFill="#7C6FAD">
+               <font><Font size="13.0" /></font>
+            </Label>
+         </children>
+      </VBox>
+
+      <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+         <children>
+
+            <!-- Income vs Expense Bar Chart -->
+            <VBox HBox.hgrow="ALWAYS" spacing="6.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 16;
+                         -fx-border-color: #BBF7D0;
+                         -fx-border-radius: 16;
+                         -fx-border-width: 2;
+                         -fx-effect: dropshadow(three-pass-box, rgba(34,197,94,0.10), 12, 0, 0, 4);">
+               <children>
+                  <Label text="📊  Income vs Expense" textFill="#15803D">
+                     <font><Font name="System Bold" size="13.0" /></font>
+                  </Label>
+                  <BarChart fx:id="incomeExpenseChart" animated="false" VBox.vgrow="ALWAYS"
+                            style="-fx-background-color: transparent;
+                                   
+                                   -fx-padding: 0;">
+                     <xAxis><CategoryAxis side="BOTTOM" /></xAxis>
+                     <yAxis><NumberAxis side="LEFT" /></yAxis>
+                  </BarChart>
+               </children>
+               <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+            </VBox>
+
+            <!-- Pie Chart -->
+            <VBox HBox.hgrow="ALWAYS" spacing="6.0"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 16;
+                         -fx-border-color: #C4B5FD;
+                         -fx-border-radius: 16;
+                         -fx-border-width: 2;
+                         -fx-effect: dropshadow(three-pass-box, rgba(108,99,255,0.10), 12, 0, 0, 4);">
+               <children>
+                  <Label text="🥧  Expense by Category" textFill="#6C63FF">
+                     <font><Font name="System Bold" size="13.0" /></font>
+                  </Label>
+                  <PieChart fx:id="categoryPieChart" animated="false" VBox.vgrow="ALWAYS"
+                            style="-fx-background-color: transparent;" />
+               </children>
+               <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+            </VBox>
+
+         </children>
+      </HBox>
+
+      <!-- Monthly Trend -->
+      <VBox prefHeight="230.0" VBox.vgrow="ALWAYS" spacing="6.0"
+            style="-fx-background-color: white;
+                   -fx-background-radius: 16;
+                   -fx-border-color: #FCD34D;
+                   -fx-border-radius: 16;
+                   -fx-border-width: 2;
+                   -fx-effect: dropshadow(three-pass-box, rgba(245,158,11,0.10), 12, 0, 0, 4);">
+         <children>
+            <Label text="📅  Monthly Expense Trend" textFill="#B45309">
+               <font><Font name="System Bold" size="13.0" /></font>
+            </Label>
+            <BarChart fx:id="monthlyTrendChart" animated="false" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: transparent;
+                             ">
+               <xAxis><CategoryAxis side="BOTTOM" /></xAxis>
+               <yAxis><NumberAxis side="LEFT" /></yAxis>
+            </BarChart>
+         </children>
+         <padding><Insets bottom="16.0" left="16.0" right="16.0" top="16.0" /></padding>
+      </VBox>
+
+   </children>
+   <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+</VBox>
